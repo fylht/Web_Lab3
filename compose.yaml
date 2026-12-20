@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: nexcent
+      POSTGRES_USER: nexcent
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:-local_lab3_demo}
+    volumes:
+      - nexcent_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U nexcent -d nexcent']
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3000}:3000'
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: nexcent
+      DB_USER: nexcent
+      DB_PASSWORD: ${LAB_DB_PASSWORD:-local_lab3_demo}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  nexcent_pg:

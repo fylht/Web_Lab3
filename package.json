@@ -1,0 +1,25 @@
+{
+  "name": "nexcent-lab3-postgres",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "db:init": "node server/setup.js",
+    "test": "node --test test/*.test.js",
+    "admin": "node server/setup.js admin",
+    "db:start": "node server/local.js start",
+    "db:stop": "node server/local.js stop"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "zod": "^4.0.0",
+    "pg": "8.23.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
